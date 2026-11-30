@@ -5,3 +5,5 @@
 .refresh-fab.spin svg{animation:rfspin .8s linear infinite}
 .refresh-fab.err{border-color:#ff7a7a;color:#ff7a7a}
 @keyframes rfspin{to{transform:rotate(360deg)}}
+
+.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.tabs::-webkit-scrollbar{display:none}.tab{flex:none;white-space:nowrap}
