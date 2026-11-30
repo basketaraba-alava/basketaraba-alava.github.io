@@ -13,7 +13,8 @@
 "start": "2026-12-05",
 "end": "2026-12-08",
 "time": "11:00 h",
-"range": "Sáb 5 a mar 8 dic"
+"range": "Sáb 5 a mar 8 dic",
+"org": "Álava"
 },
 {
 "title": "Selección alavesa alevín masculina 2015",
@@ -26,7 +27,8 @@
 "start": "2026-12-05",
 "end": "2026-12-08",
 "time": "11:00 a 13:00 h",
-"range": "Sáb 5 a mar 8 dic"
+"range": "Sáb 5 a mar 8 dic",
+"org": "Álava"
 },
 {
 "title": "Pre-selección júnior masculina",
@@ -39,7 +41,8 @@
 "start": "2026-12-06",
 "end": "2026-12-08",
 "time": "Dom 6: 19:00 a 20:30 h · Lun 7 y mar 8: 11:00 a 12:30 h",
-"range": "Dom 6 a mar 8 dic"
+"range": "Dom 6 a mar 8 dic",
+"org": "Álava"
 }
 ]
 }
