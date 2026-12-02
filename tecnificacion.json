@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "source": "https://www.basketaraba.com/es/tecnificacion",
  "items": [
   {
@@ -103,6 +103,20 @@
    "range": "Sáb 6 dic",
    "org": "FVB",
    "web": true
+  },
+  {
+   "title": "Pre-selección júnior femenina",
+   "cat": "Júnior femenina",
+   "place": "Polideportivo Ibaiondo, Vitoria-Gasteiz",
+   "published": "01-12-2026",
+   "url": "https://www.basketaraba.com/files/17/Tecnificacion/3431/CONVOCATORIA-PRESELECCION-JUNIOR-FEMENINA-8-DICIEMBRE---JUNIOR-MAILAKO-EMAKUMEZKOEN-AURRE-SELEKZIOAREN-DEIALDIA-ABENDUAK-8.pdf",
+   "note": "Llegar 10 minutos antes cambiadas. Traer 2 camisetas: blanca y de color.",
+   "sort": "2026-12-08",
+   "start": "2026-12-08",
+   "end": "2026-12-08",
+   "time": "18:00 a 19:30 h",
+   "range": "Mar 8 dic",
+   "org": "Álava"
   }
  ]
 }
