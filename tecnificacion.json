@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-07",
  "source": "https://www.basketaraba.com/es/tecnificacion",
  "items": [
   {
@@ -43,66 +43,6 @@
    "time": "Dom 6: 19:00 a 20:30 h · Lun 7 y mar 8: 11:00 a 12:30 h",
    "range": "Dom 6 a mar 8 dic",
    "org": "Álava"
-  },
-  {
-   "title": "Pre-selección de Euskadi cadete masculina",
-   "cat": "Cadete masculina",
-   "place": "Leioa",
-   "published": "01-12-2026",
-   "url": "https://x.com/Basketbasko/status/2127794117904355469",
-   "note": "Campeonato Euskadi-Navarra del sábado 6 en Leioa, contra Navarra y Asturias; prepara el Campeonato de España del 3 y 4 de enero en Murcia. Lista de convocados en la primera imagen del post oficial.",
-   "sort": "2026-12-06",
-   "start": "2026-12-06",
-   "end": "2026-12-06",
-   "time": "Horario por confirmar",
-   "range": "Sáb 6 dic",
-   "org": "FVB",
-   "web": true
-  },
-  {
-   "title": "Pre-selección de Euskadi cadete femenina",
-   "cat": "Cadete femenina",
-   "place": "Leioa",
-   "published": "01-12-2026",
-   "url": "https://x.com/Basketbasko/status/2127794117904355469",
-   "note": "Campeonato Euskadi-Navarra del sábado 6 en Leioa, contra Navarra y Asturias; prepara el Campeonato de España del 3 y 4 de enero en Murcia. Lista de convocadas en la segunda imagen del post oficial.",
-   "sort": "2026-12-06",
-   "start": "2026-12-06",
-   "end": "2026-12-06",
-   "time": "Horario por confirmar",
-   "range": "Sáb 6 dic",
-   "org": "FVB",
-   "web": true
-  },
-  {
-   "title": "Pre-selección de Euskadi infantil masculina",
-   "cat": "Infantil masculina",
-   "place": "Leioa",
-   "published": "01-12-2026",
-   "url": "https://x.com/Basketbasko/status/2127794117904355469",
-   "note": "Campeonato Euskadi-Navarra del sábado 6 en Leioa, contra Navarra y Asturias; prepara el Campeonato de España del 3 y 4 de enero en Murcia. Lista de convocados en la tercera imagen del post oficial.",
-   "sort": "2026-12-06",
-   "start": "2026-12-06",
-   "end": "2026-12-06",
-   "time": "Horario por confirmar",
-   "range": "Sáb 6 dic",
-   "org": "FVB",
-   "web": true
-  },
-  {
-   "title": "Pre-selección de Euskadi infantil femenina",
-   "cat": "Infantil femenina",
-   "place": "Leioa",
-   "published": "01-12-2026",
-   "url": "https://x.com/Basketbasko/status/2127794117904355469",
-   "note": "Campeonato Euskadi-Navarra del sábado 6 en Leioa, contra Navarra y Asturias; prepara el Campeonato de España del 3 y 4 de enero en Murcia. Lista de convocadas en la cuarta imagen del post oficial.",
-   "sort": "2026-12-06",
-   "start": "2026-12-06",
-   "end": "2026-12-06",
-   "time": "Horario por confirmar",
-   "range": "Sáb 6 dic",
-   "org": "FVB",
-   "web": true
   },
   {
    "title": "Pre-selección júnior femenina",
