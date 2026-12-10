@@ -1,5 +1,62 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "source": "https://www.basketaraba.com/es/tecnificacion",
- "items": []
+ "items": [
+  {
+   "title": "Selección alavesa alevín masculina 2015",
+   "cat": "Alevín masculina",
+   "place": "Polideportivo Landazuri, Vitoria-Gasteiz",
+   "published": "09-12-2026",
+   "url": "https://www.basketaraba.com/files/17/Tecnificacion/3436/CONVOCATORIA-SELECCION-ALEVIN-2015-MASCULINA---HAYTAKETARAKO-DEIALDIA-2015EKO-ARABAKO-ALEBIN-TALDEA-MUTILAK-13-12-26.pdf",
+   "note": "Convocatoria a las 9:15 h.",
+   "sort": "2026-12-13",
+   "start": "2026-12-13",
+   "end": "2026-12-13",
+   "time": "10:00 a 12:00 h",
+   "range": "Dom 13 dic",
+   "org": "Álava"
+  },
+  {
+   "title": "Pre-selección júnior femenina",
+   "cat": "Júnior femenina",
+   "place": "Polideportivo Ibaiondo, Vitoria-Gasteiz",
+   "published": "09-12-2026",
+   "url": "https://www.basketaraba.com/files/17/Tecnificacion/3435/CONVOCATORIA-PRESELECCION-JUNIOR-FEMENINA-13-DICIEMBRE---JUNIOR-MAILAKO-EMAKUMEZKOEN-AURRE-SELEKZIOAREN-DEIALDIA-ABENDUAK-13.pdf",
+   "note": "Llegar 10 minutos antes y cambiadas. Traer 2 camisetas: blanca y de color.",
+   "sort": "2026-12-13",
+   "start": "2026-12-13",
+   "end": "2026-12-13",
+   "time": "11:00 a 12:30 h",
+   "range": "Dom 13 dic",
+   "org": "Álava"
+  },
+  {
+   "title": "Selección alevín femenina 2015",
+   "cat": "Alevín femenina",
+   "place": "Polideportivo Landazuri, Vitoria-Gasteiz",
+   "published": "09-12-2026",
+   "url": "https://www.basketaraba.com/files/17/Tecnificacion/3434/CONVOCATORIA-SELECCION-ALEVIN-FEMENINA-2015-13-DICIEMBRE---SELEKZIO-DEIALDIA-EMAKUMEZKO-2015-KIMUAK-ABENDUAK-13.pdf",
+   "note": "Calentamiento 11:15 h, partido 12:00 h. Familias en la grada o fuera del polideportivo, no en la entrada.",
+   "sort": "2026-12-13",
+   "start": "2026-12-13",
+   "end": "2026-12-13",
+   "time": "11:15 h",
+   "range": "Dom 13 dic",
+   "org": "Álava"
+  },
+  {
+   "title": "Pre-selección júnior masculina",
+   "cat": "Júnior masculina",
+   "place": "CC Ibaiondo, Landaberde Kalea 31, Vitoria-Gasteiz",
+   "published": "10-12-2026",
+   "url": "https://www.basketaraba.com/files/17/Tecnificacion/3438/CONVOCATORIA-PRE-SELECCION-JUNIOR-MASCULINO---GIZONEZKOEN-JUNIOR-MAILAKO-AURRE-SELKZIOAREN-DEIALDIA-13-12-26.pdf",
+   "note": "Estar cambados y en pista 5 minutos antes. Traer camiseta reversible y la de la federación.",
+   "sort": "2026-12-13",
+   "start": "2026-12-13",
+   "end": "2026-12-13",
+   "time": "19:00 a 20:30 h",
+   "range": "Dom 13 dic",
+   "org": "Álava"
+  }
+ ]
 }
