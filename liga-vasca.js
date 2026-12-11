@@ -2,6 +2,10 @@ import {r as React,j as h} from './vendor.js';
 const FVB='https://basketbasko.com/es/';
 const live=FVB+'live-match-list/';
 const groups=FVB+'competicion-esf/';
+const families=[['base','Júnior y cadete'],['primera','Primera Nacional'],['segunda','Segunda Nacional']];
+const family=g=>g.name.startsWith('Primera Nacional')?'primera':g.name.startsWith('Segunda Nacional')?'segunda':'base';
+const labels={2881:'Femenina · Grupo A',2882:'Femenina · Grupo B'};
+const teamLabel=g=>labels[g.id]??g.name.replace(/^(Primera|Segunda) Nacional (.)/,(_,x,c)=>c.toUpperCase());
 const fmtDate=new Intl.DateTimeFormat('es-ES',{weekday:'short',day:'numeric',month:'short',timeZone:'Europe/Madrid'});
 const fmtStamp=new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Madrid'});
 const hoy=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'}).format(new Date());
@@ -26,15 +30,17 @@ function Tabla({rows}){
  return h.jsx('div',{className:'lv-table',children:h.jsxs('table',{children:[h.jsx('thead',{children:h.jsx('tr',{children:cols.map(c=>h.jsx('th',{scope:'col',children:c},c))})}),h.jsx('tbody',{children:rows.map((x,i)=>h.jsx('tr',{className:i<2?'lv-leader':undefined,children:x.map((v,k)=>k===1?h.jsx('th',{scope:'row',children:v},k):h.jsx('td',{children:v},k))},x[1]))})]})});
 }
 export function LigaVasca(){
- const [data,setData]=React.useState(null),[err,setErr]=React.useState(false),[idx,setIdx]=React.useState(0),[view,setView]=React.useState('games'),[r,setR]=React.useState(null);
- React.useEffect(()=>{const controller=new AbortController();fetch(new URL('./liga-vasca-data.json',import.meta.url),{cache:'no-cache',signal:controller.signal}).then(res=>{if(!res.ok)throw new Error('Datos no disponibles');return res.json()}).then(d=>{if(!d.groups?.length)throw new Error('Sin grupos');setData(d)}).catch(e=>{if(e.name!=='AbortError')setErr(true)});return()=>controller.abort()},[]);
- const g=data?.groups[idx], n=g&&(r??pickRound(g)), round=g?.rounds.find(x=>x.n===n);
+ const [data,setData]=React.useState(null),[err,setErr]=React.useState(false),[idx,setIdx]=React.useState(null),[series,setSeries]=React.useState('base'),[view,setView]=React.useState('games'),[r,setR]=React.useState(null);
+ React.useEffect(()=>{const controller=new AbortController();fetch(new URL('./competiciones-vascas-data.json',import.meta.url),{cache:'no-cache',signal:controller.signal}).then(res=>{if(!res.ok)throw new Error('Datos no disponibles');return res.json()}).then(d=>{if(!d.groups?.length)throw new Error('Sin grupos');setData(d)}).catch(e=>{if(e.name!=='AbortError')setErr(true)});return()=>controller.abort()},[]);
+ const available=data?.groups.filter(x=>family(x)===series)??[];
+ const g=available.find(x=>x.id===idx)??available[0], n=g&&(r??pickRound(g)), round=g?.rounds.find(x=>x.n===n);
  const modes=[['games','Jornadas'],['table','Clasificación'],['live','En directo']];
  return h.jsxs('section',{className:'lv',id:'liga-vasca-panel','aria-labelledby':'lv-heading',children:[
-  h.jsxs('header',{className:'lv-head',children:[h.jsx('div',{className:'lv-kicker',children:'BASKETBASKO · COMPETICIÓN'}),h.jsx('h2',{id:'lv-heading',children:'Liga Vasca'}),h.jsx('p',{children:'Júnior y cadete, femenino y masculino.'}),data&&h.jsx('p',{className:'lv-date',children:`Temporada ${data.season} · Datos revisados el ${fmtStamp.format(new Date(data.checkedAt))}`})]}),
+  h.jsxs('header',{className:'lv-head',children:[h.jsx('div',{className:'lv-kicker',children:'BASKETBASKO · COMPETICIÓN'}),h.jsx('h2',{id:'lv-heading',children:'Liga Vasca'}),h.jsx('p',{children:'Júnior y cadete, Primera Nacional y Segunda Nacional.'}),data&&h.jsx('p',{className:'lv-date',children:`Temporada ${data.season} · Datos revisados el ${fmtStamp.format(new Date(data.checkedAt))}`})]}),
+  h.jsx('div',{className:'lv-modes',role:'group','aria-label':'Competición',children:families.map(([id,label])=>h.jsx('button',{type:'button','aria-pressed':series===id,onClick:()=>{setSeries(id);setIdx(null);setR(null)},children:label},id))}),
   h.jsx('div',{className:'lv-modes',role:'group','aria-label':'Vista de Liga Vasca',children:modes.map(([id,label])=>h.jsx('button',{type:'button','aria-pressed':view===id,onClick:()=>setView(id),children:label},id))}),
   view==='live'?h.jsxs('div',{className:'lv-live',children:[h.jsx('h3',{children:'Marcadores en directo'}),h.jsx('p',{children:'La Federación Vasca publica el marcador en vivo cuando el partido tiene seguimiento activo. Si no aparece allí, el horario no confirma que haya marcador en directo.'}),official(live,'Ver directos de Basketbasko ↗')]}):!g?h.jsxs('p',{className:'empty',role:'status',children:[err?'No se han podido cargar los datos. ':'Cargando Liga Vasca… ',err&&official(groups,'Ver competiciones oficiales')]}):h.jsxs(React.Fragment,{children:[
-   h.jsxs('div',{className:'lv-filters',children:[h.jsxs('label',{children:['Categoría',h.jsx('select',{value:idx,onChange:e=>{setIdx(Number(e.target.value));setR(null)},children:data.groups.map((x,i)=>h.jsx('option',{value:i,children:x.name},x.id))})]}),view==='games'&&h.jsxs('label',{children:['Jornada',h.jsx('select',{value:n??'',onChange:e=>setR(e.target.value),children:g.rounds.map(x=>h.jsx('option',{value:x.n,children:`Jornada ${x.n}${x.date?' · '+pretty(x.date):''}`},x.n))})]})]}),
+   h.jsxs('div',{className:'lv-filters',children:[h.jsxs('label',{children:['Categoría',h.jsx('select',{value:g.id,onChange:e=>{setIdx(Number(e.target.value));setR(null)},children:available.map(x=>h.jsx('option',{value:x.id,children:teamLabel(x)},x.id))})]}),view==='games'&&h.jsxs('label',{children:['Jornada',h.jsx('select',{value:n??'',onChange:e=>setR(e.target.value),children:g.rounds.map(x=>h.jsx('option',{value:x.n,children:`Jornada ${x.n}`},x.n))})]})]}),
    view==='table'?h.jsx(Tabla,{rows:g.standing}):h.jsx(Partidos,{round}),
    h.jsx('p',{className:'lv-source',children:official(FVB+'group/?id='+g.id,'Ver esta competición en Basketbasko ↗')})
   ]})]});
