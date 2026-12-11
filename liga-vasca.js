@@ -30,12 +30,18 @@ function Tabla({rows}){
  return h.jsx('div',{className:'lv-table',children:h.jsxs('table',{children:[h.jsx('thead',{children:h.jsx('tr',{children:cols.map(c=>h.jsx('th',{scope:'col',children:c},c))})}),h.jsx('tbody',{children:rows.map((x,i)=>h.jsx('tr',{className:i<2?'lv-leader':undefined,children:x.map((v,k)=>k===1?h.jsx('th',{scope:'row',children:v},k):h.jsx('td',{children:v},k))},x[1]))})]})});
 }
 export function LigaVasca(){
+ const panel=React.useRef(null);
+ React.useLayoutEffect(()=>{
+  if(location.hash!=='#liga-vasca')return;
+  const jump=requestAnimationFrame(()=>panel.current?.scrollIntoView({block:'start',behavior:'instant'}));
+  return ()=>cancelAnimationFrame(jump);
+ },[]);
  const [data,setData]=React.useState(null),[err,setErr]=React.useState(false),[idx,setIdx]=React.useState(null),[series,setSeries]=React.useState('base'),[view,setView]=React.useState('games'),[r,setR]=React.useState(null);
  React.useEffect(()=>{const controller=new AbortController();fetch(new URL('./competiciones-vascas-data.json',import.meta.url),{cache:'no-cache',signal:controller.signal}).then(res=>{if(!res.ok)throw new Error('Datos no disponibles');return res.json()}).then(d=>{if(!d.groups?.length)throw new Error('Sin grupos');setData(d)}).catch(e=>{if(e.name!=='AbortError')setErr(true)});return()=>controller.abort()},[]);
  const available=data?.groups.filter(x=>family(x)===series)??[];
  const g=available.find(x=>x.id===idx)??available[0], n=g&&(r??pickRound(g)), round=g?.rounds.find(x=>x.n===n);
  const modes=[['games','Jornadas'],['table','Clasificación'],['live','En directo']];
- return h.jsxs('section',{className:'lv',id:'liga-vasca-panel','aria-labelledby':'lv-heading',children:[
+ return h.jsxs('section',{className:'lv',ref:panel,id:'liga-vasca-panel','aria-labelledby':'lv-heading',children:[
   h.jsxs('header',{className:'lv-head',children:[h.jsx('div',{className:'lv-kicker',children:'BASKETBASKO · COMPETICIÓN'}),h.jsx('h2',{id:'lv-heading',children:'Liga Vasca'}),h.jsx('p',{children:'Júnior y cadete, Primera Nacional y Segunda Nacional.'}),data&&h.jsx('p',{className:'lv-date',children:`Temporada ${data.season} · Datos revisados el ${fmtStamp.format(new Date(data.checkedAt))}`})]}),
   h.jsx('div',{className:'lv-modes',role:'group','aria-label':'Competición',children:families.map(([id,label])=>h.jsx('button',{type:'button','aria-pressed':series===id,onClick:()=>{setSeries(id);setIdx(null);setR(null)},children:label},id))}),
   h.jsx('div',{className:'lv-modes',role:'group','aria-label':'Vista de Liga Vasca',children:modes.map(([id,label])=>h.jsx('button',{type:'button','aria-pressed':view===id,onClick:()=>setView(id),children:label},id))}),
