@@ -37,5 +37,20 @@ jobs:
         run: |
           git config user.name "basketaraba-alava"
           git config user.email "basketaraba-alava@users.noreply.github.com"
+          set -euo pipefail
           git add data-1.json data-2.json
-          git diff --cached --quiet || (git commit -m "Actualizar datos" && git push)
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Actualizar datos'
+          for attempt in 1 2 3; do
+            base=$(git rev-parse HEAD^)
+            if git push origin HEAD:main; then exit 0; fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            # Retry only when another commit advanced the branch.
+            git fetch origin main
+            upstream=$(git rev-parse FETCH_HEAD)
+            if [ "$upstream" = "$base" ]; then exit 1; fi
+            if ! git merge-base --is-ancestor "$base" "$upstream"; then exit 1; fi
+            # A conflict in the generated data must stop instead of overwriting newer work.
+            if ! git rebase "$upstream"; then git rebase --abort; exit 1; fi
+            if [ "$(git rev-parse HEAD)" = "$upstream" ]; then exit 0; fi
+          done
