@@ -33,6 +33,77 @@ jobs:
           python-version: '3.12'
       - name: Descargar datos de basketaraba.com
         run: python scrape.py && python split.py data.json
+      - name: Validar y comparar datos de competición
+        run: |
+          python - <<'PY'
+          import json
+          import subprocess
+          from datetime import datetime
+          from pathlib import Path
+
+
+          def require(ok, message):
+              if not ok:
+                  raise ValueError(message)
+
+
+          def fields(obj, names):
+              return isinstance(obj, dict) and all(isinstance(obj.get(key), str) for key in names.split())
+
+
+          def nonempty(obj, key):
+              return isinstance(obj.get(key), list) and bool(obj[key])
+
+
+          def validate(pair):
+              a, b = pair
+              require(isinstance(a, dict) and isinstance(b, dict), 'raíz inválida')
+              stamp = datetime.fromisoformat(a['updated'])
+              require(stamp.tzinfo is not None, 'fecha de datos sin zona horaria')
+              require(nonempty(a, 'groups') and nonempty(b, 'groups'), 'faltan los grupos')
+              groups = a['groups'] + b['groups']
+              require(len(groups) >= 50, 'cobertura insuficiente de grupos')
+              codes = set()
+              teams = 0
+              for g in groups:
+                  require(fields(g, 'code name cat'), 'grupo inválido')
+                  code = g['code']
+                  require(len(code) == 4 and code.isascii() and code.isdecimal() and code not in codes, 'código de grupo inválido o duplicado')
+                  codes.add(code)
+                  require(nonempty(g, 'standings') and nonempty(g, 'rounds'), f'faltan clasificación o jornadas en {code}')
+                  require(all(fields(r, 'pos team j g p np s tf tc pts') for r in g['standings']), f'clasificación inválida en {code}')
+                  teams += len(g['standings'])
+                  require(isinstance(g.get('clubs'), dict) and bool(g['clubs']) and all(isinstance(v, str) for v in g['clubs'].values()), f'faltan clubes o son inválidos en {code}')
+                  for r in g['rounds']:
+                      require(fields(r, 'name date') and nonempty(r, 'matches') and all(fields(m, 'home score away') for m in r['matches']), f'jornada incompleta en {code}')
+              require(teams >= 300, 'cobertura insuficiente de clasificación')
+              require(nonempty(a, 'upcoming'), 'próxima jornada vacía o inválida')
+              require(all(fields(m, 'code home away date time venue addr town') for m in a['upcoming']), 'partido de próxima jornada inválido')
+              return groups, teams
+
+
+          def payload(pair):
+              a, b = pair
+              return ({k: v for k, v in a.items() if k != 'updated'}, b)
+
+
+          files = ('data-1.json', 'data-2.json')
+          try:
+              current = [json.loads(subprocess.check_output(['git', 'show', f'HEAD:{f}'])) for f in files]
+              incoming = [json.loads(Path(f).read_bytes()) for f in files]
+              groups, teams = validate(incoming)
+              old_groups, old_teams = validate(current)
+              # A broad drop often means a partial source response; small valid additions/removals remain detectable.
+              require(len(groups) * 10 >= len(old_groups) * 9 and teams * 10 >= old_teams * 9, 'caída anómala de cobertura')
+              if payload(current) == payload(incoming):
+                  for f in files:
+                      Path(f).write_bytes(subprocess.check_output(['git', 'show', f'HEAD:{f}']))
+                  print('Sin cambios de datos: se conserva la publicación anterior')
+              else:
+                  print('Cambios de datos válidos detectados')
+          except (KeyError, TypeError, ValueError, OSError, subprocess.SubprocessError) as error:
+              raise SystemExit(f'No se publica: {error}')
+          PY
       - name: Guardar si hay cambios
         run: |
           git config user.name "basketaraba-alava"
