@@ -1,7 +1,35 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "source": "https://www.basketaraba.com/es/tecnificacion",
  "items": [
+  {
+   "place": "Polideportivo Ibaiondo, Vitoria-Gasteiz",
+   "published": "15-12-2026",
+   "sort": "2026-12-20",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "range": "Dom 20 dic",
+   "org": "Álava",
+   "title": "Selección alevín femenina 2015",
+   "cat": "Alevín femenina",
+   "url": "https://www.basketaraba.com/files/17/Tecnificacion/3444/CONVOCATORIA-SELECCION-ALEVIN-FEMENINA-2015-SELEKZIO-DEIALDIA-EMAKUMEZKO-2015-KIMUAK-20-12-26.pdf",
+   "note": "Estar en la cancha a las 10:55. Llevar camiseta blanca, camiseta de color y un botellín de agua.",
+   "time": "11:00 h"
+  },
+  {
+   "place": "Polideportivo Ibaiondo, Vitoria-Gasteiz",
+   "published": "15-12-2026",
+   "sort": "2026-12-20",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "range": "Dom 20 dic",
+   "org": "Álava",
+   "title": "Selección júnior femenina",
+   "cat": "Júnior femenina",
+   "url": "https://www.basketaraba.com/files/17/Tecnificacion/3445/CONVOCATORIA-SELECCION-JUNIOR-FEMENINA-20-DICIEMBRE---JUNIOR-MAILAKO-EMAKUMEZKOEN-SELEKZIOAREN-DEIALDIA-ABENDUAK-20.pdf",
+   "note": "Llegar cambiadas a las 15:50. Llevar camiseta blanca y camiseta de color.",
+   "time": "16:00 a 17:15 h"
+  },
   {
    "title": "Preselección júnior masculina",
    "cat": "Júnior masculina",
