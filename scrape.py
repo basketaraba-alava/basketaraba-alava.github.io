@@ -23,8 +23,73 @@ def one(g):
         ms=[dict(home=r[0],score=r[1].replace('–','-'),away=r[2]) for r in rows(m.group(3)) if len(r)>=3]
         rounds.append(dict(name=clean(m.group(1)),date=clean(m.group(2)),matches=ms))
     return dict(code=code,name=name,cat=cat,standings=st,rounds=rounds,clubs=clubs)
+def add_postponed(source, groups):
+    import collections, unicodedata
+    def canonical(s):
+        return ''.join(c for c in unicodedata.normalize('NFKD', s.casefold()) if c.isalnum())
+    def number(s):
+        m = re.fullmatch(r'(?:Jornada\s+)?([0-9]+)', s, re.I)
+        return int(m.group(1)) if m else None
+    # Refuse layout changes/partial pages instead of dropping last published data.
+    source = re.sub(r'<!--.*?-->', '', source, flags=re.S)
+    headers = ['jornada','local','visitante','fecha','hora','campo','dirección','localidad','notas']
+    tables = [t for t in re.findall(r'<table\b[^>]*>(.*?)</table>', source, re.S|re.I)
+              if [clean(x).casefold() for x in re.findall(r'<th\b[^>]*>(.*?)</th>',t,re.S|re.I)] == headers]
+    if len(tables) != 1:
+        raise ValueError('No se reconoce la tabla oficial de partidos aplazados')
+    table = tables[0]
+    official, code = [], None
+    for attrs, raw in re.findall(r'<tr\b([^>]*)>(.*?)</tr>', table, re.S|re.I):
+        if re.search(r'\btit-equipo\b', raw):
+            m = re.match(r'^(\d{4})(?=\s|$)', clean(raw))
+            if not m:
+                raise ValueError('Código oficial ausente en cabecera de aplazados')
+            code = m.group(1)
+        elif re.search(r'\btm-body\b',attrs):
+            if code is None:
+                raise ValueError('Partido aplazado sin cabecera de grupo')
+            official.append((code,[clean(c) for c in re.findall(r'<td\b[^>]*>(.*?)</td>',raw,re.S|re.I)]))
+    if not official and not re.search(r'no hay (?:partidos|encuentros) aplazados',clean(source),re.I):
+        raise ValueError('La tabla de aplazados no contiene registros verificables')
+    index = collections.defaultdict(list)
+    for g in groups:
+        for r in g['rounds']:
+            for m in r['matches']:
+                if 'DESCANSA' not in (m['home'],m['away']):
+                    index[(g['code'], number(r['name']), canonical(m['home']), canonical(m['away']))].append((g['code'],m))
+    matched, logged = {}, []
+    resolved = 0
+    for group_code,row in official:
+        if len(row) != 9 or not number(row[0]) or not row[1] or not row[2]:
+            raise ValueError('Fila de aplazados incompleta')
+        rnd,home,away,date,time,venue,addr,town,_ = row
+        date = '' if date in ('', '-', '–', '—') else date
+        if date and datetime.datetime.strptime(date,'%d-%m-%Y').strftime('%d-%m-%Y') != date:
+            raise ValueError('Fecha de aplazado con formato no previsto')
+        candidates = index[(group_code, number(rnd), canonical(home), canonical(away))]
+        if len(candidates) != 1:
+            logged.append((group_code,rnd,home,away,len(candidates)))
+            continue
+        code, match = candidates[0]
+        resolved += 1
+        if re.search(r'\d', match['score']): # Closed result takes precedence.
+            continue
+        k = (code,number(rnd),match['home'],match['away'])
+        details = dict(date=date,time=time,venue=venue,addr=addr,town=town)
+        if k in matched and matched[k] != details:
+            raise ValueError('Dos reprogramaciones incompatibles para el mismo partido')
+        matched[k] = details
+        match['postponed'] = details
+    if logged:
+        print('Aplazados sin enlace inequívoco (no se asignan):',logged)
+    if official and not resolved:
+        raise ValueError('Ningún aplazado pudo asociarse a un partido pendiente')
+    print('Partidos aplazados:',len(official),'filas;',len(matched),'asociados a partidos sin resultado')
+    return len(matched)
+
 with cf.ThreadPoolExecutor(6) as ex: data=list(ex.map(one,groups))
 # next round details (time/venue)
+add_postponed(get(B+'partidos-aplazados-federacion-alavesa-de-baloncesto'), data)
 n=get(B+'proxima-jornada-federacion-alavesa-baloncesto')
 nxt={}
 for m in re.finditer(r"<table class=.fab-online.*?</table>",n,flags=re.S):
