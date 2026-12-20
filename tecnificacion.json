@@ -1,77 +1,63 @@
 {
- "updated": "2026-12-15",
- "source": "https://www.basketaraba.com/es/tecnificacion",
- "items": [
-  {
-   "place": "Polideportivo Ibaiondo, Vitoria-Gasteiz",
-   "published": "15-12-2026",
-   "sort": "2026-12-20",
-   "start": "2026-12-20",
-   "end": "2026-12-20",
-   "range": "Dom 20 dic",
-   "org": "Álava",
-   "title": "Selección alevín femenina 2015",
-   "cat": "Alevín femenina",
-   "url": "https://www.basketaraba.com/files/17/Tecnificacion/3444/CONVOCATORIA-SELECCION-ALEVIN-FEMENINA-2015-SELEKZIO-DEIALDIA-EMAKUMEZKO-2015-KIMUAK-20-12-26.pdf",
-   "note": "Estar en la cancha a las 10:55. Llevar camiseta blanca, camiseta de color y un botellín de agua.",
-   "time": "11:00 h"
-  },
-  {
-   "place": "Polideportivo Ibaiondo, Vitoria-Gasteiz",
-   "published": "15-12-2026",
-   "sort": "2026-12-20",
-   "start": "2026-12-20",
-   "end": "2026-12-20",
-   "range": "Dom 20 dic",
-   "org": "Álava",
-   "title": "Selección júnior femenina",
-   "cat": "Júnior femenina",
-   "url": "https://www.basketaraba.com/files/17/Tecnificacion/3445/CONVOCATORIA-SELECCION-JUNIOR-FEMENINA-20-DICIEMBRE---JUNIOR-MAILAKO-EMAKUMEZKOEN-SELEKZIOAREN-DEIALDIA-ABENDUAK-20.pdf",
-   "note": "Llegar cambiadas a las 15:50. Llevar camiseta blanca y camiseta de color.",
-   "time": "16:00 a 17:15 h"
-  },
-  {
-   "title": "Selección alevín masculina 2015",
-   "cat": "Alevín masculina",
-   "place": "Polideportivo Ibaiondo, Vitoria-Gasteiz",
-   "published": "15-12-2026",
-   "url": "https://www.basketaraba.com/files/17/Tecnificacion/3446/CONVOCATORIA-SELECCION-ALAVESA-ALEVIN-2015---HAUKETARAKO-DEIALDIA-2015EKO-ARABAKO-ALEBIN-TALDEA-MUTILAK-20-12-26.pdf",
-   "note": "Las familias pueden esperar en la grada o en el exterior del polideportivo, no en la entrada.",
-   "sort": "2026-12-20",
-   "start": "2026-12-20",
-   "end": "2026-12-20",
-   "time": "18:00 a 19:30 h",
-   "range": "Dom 20 dic",
-   "org": "Álava"
-  },
-  {
-   "title": "Preselección júnior masculina",
-   "cat": "Júnior masculina",
-   "place": "CC Ibaiondo, Landaberde Kalea 31, Vitoria-Gasteiz",
-   "published": "14-12-2026",
-   "url": "https://www.basketaraba.com/files/17/Tecnificacion/3441/CONVOCATORIA-PRE-SELECCION-JUNIOR-MASCULINO---GIZONEZKOEN-JUNIOR-MAILAKO-AURRE-SELEKZIOAREN-DEIALDIA-20-12-26.pdf",
-   "note": "Estar cambiados en pista 5 minutos antes. Llevar camiseta reversible y la de la federación.",
-   "sort": "2026-12-20",
-   "start": "2026-12-20",
-   "end": "2026-12-20",
-   "time": "19:30 a 21:00 h",
-   "range": "Dom 20 dic",
-   "org": "Álava"
-  },
-  {
-   "title": "Selecciones de Euskadi infantil y cadete: listas definitivas",
-   "cat": "Infantil y cadete (F/M)",
-   "place": "Campeonato de España de selecciones autonómicas, Región de Murcia",
-   "published": "09-12-2026",
-   "url": "https://x.com/Basketbasko/status/2130629293692580222",
-   "note": "La Federación Vasca ha publicado las listas definitivas; el equipo se prepara para el campeonato.",
-   "sort": "2027-01-03",
-   "start": "2027-01-03",
-   "end": "2027-01-07",
-   "time": "Del 3 al 7 de enero",
-   "range": "Dom 3 a jue 7 ene",
-   "org": "FVB",
-   "web": true
-  }
- ]
+  "updated": "2026-12-20",
+  "source": "https://www.basketaraba.com/es/tecnificacion",
+  "items": [
+    {
+      "place": "Polideportivo Ibaiondo, Vitoria-Gasteiz",
+      "published": "15-12-2026",
+      "sort": "2026-12-20",
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "range": "Dom 20 dic",
+      "org": "Álava",
+      "title": "Selección alevín femenina 2015",
+      "cat": "Alevín femenina",
+      "url": "https://www.basketaraba.com/files/17/Tecnificacion/3444/CONVOCATORIA-SELECCION-ALEVIN-FEMENINA-2015-SELEKZIO-DEIALDIA-EMAKUMEZKO-2015-KIMUAK-20-12-26.pdf",
+      "note": "Estar en la cancha a las 10:55. Llevar camiseta blanca, camiseta de color y un botellín de agua.",
+      "time": "11:00 h"
+    },
+    {
+      "title": "Selección alevín masculina 2015",
+      "cat": "Alevín masculina",
+      "place": "Polideportivo Ibaiondo, Vitoria-Gasteiz",
+      "published": "15-12-2026",
+      "url": "https://www.basketaraba.com/files/17/Tecnificacion/3446/CONVOCATORIA-SELECCION-ALAVESA-ALEVIN-2015---HAUKETARAKO-DEIALDIA-2015EKO-ARABAKO-ALEBIN-TALDEA-MUTILAK-20-12-26.pdf",
+      "note": "Las familias pueden esperar en la grada o en el exterior del polideportivo, no en la entrada.",
+      "sort": "2026-12-20",
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "time": "18:00 a 19:30 h",
+      "range": "Dom 20 dic",
+      "org": "Álava"
+    },
+    {
+      "title": "Preselección júnior masculina",
+      "cat": "Júnior masculina",
+      "place": "CC Ibaiondo, Landaberde Kalea 31, Vitoria-Gasteiz",
+      "published": "14-12-2026",
+      "url": "https://www.basketaraba.com/files/17/Tecnificacion/3441/CONVOCATORIA-PRE-SELECCION-JUNIOR-MASCULINO---GIZONEZKOEN-JUNIOR-MAILAKO-AURRE-SELEKZIOAREN-DEIALDIA-20-12-26.pdf",
+      "note": "Estar cambiados en pista 5 minutos antes. Llevar camiseta reversible y la de la federación.",
+      "sort": "2026-12-20",
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "time": "19:30 a 21:00 h",
+      "range": "Dom 20 dic",
+      "org": "Álava"
+    },
+    {
+      "title": "Selecciones de Euskadi infantil y cadete: listas definitivas",
+      "cat": "Infantil y cadete (F/M)",
+      "place": "Campeonato de España de selecciones autonómicas, Región de Murcia",
+      "published": "09-12-2026",
+      "url": "https://x.com/Basketbasko/status/2130629293692580222",
+      "note": "La Federación Vasca ha publicado las listas definitivas; el equipo se prepara para el campeonato.",
+      "sort": "2027-01-03",
+      "start": "2027-01-03",
+      "end": "2027-01-07",
+      "time": "Del 3 al 7 de enero",
+      "range": "Dom 3 a jue 7 ene",
+      "org": "FVB",
+      "web": true
+    }
+  ]
 }
