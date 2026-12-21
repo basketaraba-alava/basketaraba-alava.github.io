@@ -90,7 +90,11 @@ def add_postponed(source, groups):
 with cf.ThreadPoolExecutor(6) as ex: data=list(ex.map(one,groups))
 # next round details (time/venue)
 add_postponed(get(B+'partidos-aplazados-federacion-alavesa-de-baloncesto'), data)
-n=get(B+'proxima-jornada-federacion-alavesa-baloncesto')
+try:
+    n=get(B+'proxima-jornada-federacion-alavesa-baloncesto')
+except (OSError, ValueError) as error:
+    print('No se pudo descargar Próxima jornada:', type(error).__name__)
+    n=''  # La validación conserva la última copia semanal; los resultados se verifican aparte.
 nxt={}
 for m in re.finditer(r"<table class=.fab-online.*?</table>",n,flags=re.S):
     pass
