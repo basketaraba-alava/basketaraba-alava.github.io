@@ -77,9 +77,30 @@ jobs:
                   for r in g['rounds']:
                       require(fields(r, 'name date') and nonempty(r, 'matches') and all(fields(m, 'home score away') for m in r['matches']), f'jornada incompleta en {code}')
               require(teams >= 300, 'cobertura insuficiente de clasificación')
-              require(nonempty(a, 'upcoming'), 'próxima jornada vacía o inválida')
-              require(all(fields(m, 'code home away date time venue addr town') for m in a['upcoming']), 'partido de próxima jornada inválido')
               return groups, teams
+
+
+          def weekly_valid(a):
+              return nonempty(a, 'upcoming') and all(
+                  fields(m, 'code home away date time venue addr town')
+                  and len(m['code']) == 4 and m['code'].isascii() and m['code'].isdecimal()
+                  and m['home'].strip() and m['away'].strip() for m in a['upcoming']
+              )
+
+
+          def merge_weekly(previous, fresh):
+              require(weekly_valid(previous), 'no hay copia semanal anterior válida')
+              old_stamp = previous.get('weeklyUpdated', previous['updated'])
+              require(datetime.fromisoformat(old_stamp).tzinfo is not None, 'fecha de copia semanal sin zona horaria')
+              if not weekly_valid(fresh):
+                  fresh['upcoming'] = previous['upcoming']
+                  fresh['weeklyUpdated'] = old_stamp
+                  fresh['weeklyStale'] = True
+                  print('::warning::Próxima jornada vacía o inválida: se conserva su última copia; se validan los resultados por separado')
+              else:
+                  fresh['weeklyUpdated'] = old_stamp if fresh['upcoming'] == previous['upcoming'] and not previous.get('weeklyStale', False) else fresh['updated']
+                  fresh['weeklyStale'] = False
+                  print('Próxima jornada validada')
 
 
           def payload(pair):
@@ -95,11 +116,13 @@ jobs:
               old_groups, old_teams = validate(current)
               # A broad drop often means a partial source response; small valid additions/removals remain detectable.
               require(len(groups) * 10 >= len(old_groups) * 9 and teams * 10 >= old_teams * 9, 'caída anómala de cobertura')
+              merge_weekly(current[0], incoming[0])
               if payload(current) == payload(incoming):
                   for f in files:
                       Path(f).write_bytes(subprocess.check_output(['git', 'show', f'HEAD:{f}']))
                   print('Sin cambios de datos: se conserva la publicación anterior')
               else:
+                  Path(files[0]).write_text(json.dumps(incoming[0], ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
                   print('Cambios de datos válidos detectados')
           except (KeyError, TypeError, ValueError, OSError, subprocess.SubprocessError) as error:
               raise SystemExit(f'No se publica: {error}')
