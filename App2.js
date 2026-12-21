@@ -23,8 +23,8 @@ function P({code:e,setCode:a,calendar=false}){const i=j.get(e).cat;return s.jsxs
  const show=t=>{const c=j.get(t.code);return i&&!(fx.has(u(t.code,t.home))||fx.has(u(t.code,t.away)))?!1:!e||Z(e,`${t.home} ${t.away} ${N[t.home]||""} ${N[t.away]||""} ${c?.name||""} ${c?.cat||""} ${t.venue} ${t.town}`)};
  const order=(t,c)=>D(t.date).localeCompare(D(c.date))||t.time.localeCompare(c.time);
  const weekly=K.filter(t=>{const p=postponedByPair.get(fixtureKey(t.code,t.home,t.away));return !p||sameFixtureSchedule(t,p)}).filter(show).sort(order);
- const weeklyTimestamp = B.updated;
- const unverified = weeklyTimestamp === "2026-12-20T21:31+00:00";
+ const weeklyTimestamp = B.weeklyUpdated ?? B.updated;
+ const unverified = B.weeklyStale ?? (weeklyTimestamp === "2026-12-20T21:31+00:00");
  const madrid = Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Madrid",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date());
  const isElapsed=t=>fixtureDate(t)&&(D(t.date)<today||(D(t.date)===today&&fixtureTime(t)&&t.time<=madrid));
  const orderedUpcoming=weekly.filter(t=>!isElapsed(t)&&fixtureDate(t)&&fixtureTime(t));
