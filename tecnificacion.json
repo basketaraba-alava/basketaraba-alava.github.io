@@ -12,8 +12,8 @@
       "sort": "2026-12-23",
       "start": "2026-12-23",
       "end": "2026-12-30",
-      "time": "Mié 23: 19:00–20:30 (Judimendi). Mar 29: 19:00–21:00 (Ibaiondo). Mié 30: 11:00–13:30 (Ibaiondo) y 17:30–19:30 (Judimendi).",
-      "range": "23, 29 y 30 dic",
+      "time": "Mié 23: 19:00–20:30 (Judimendi). Lun 28: por confirmar. Mar 29: 19:00–21:00 (Ibaiondo). Mié 30: 11:00–13:30 (Ibaiondo) y 17:30–19:30 (Judimendi).",
+      "range": "23, 28, 29 y 30 dic",
       "org": "Álava"
     },
     {
@@ -31,6 +31,20 @@
       "org": "Álava"
     },
     {
+      "title": "Selección alavesa alevín masculina 2015",
+      "cat": "Alevín masculina",
+      "place": "Colegio Urdaneta, Loiu",
+      "published": "22-12-2026",
+      "url": "https://www.basketaraba.com/files/17/Tecnificacion/3454/CONVOCATORIA-SELECCION-ALAVESA-ALEVIN-2015-MASCULINA-CAMPEONATO-EUSKADI-NAVARRA-2015EKO-ALEBIN-HAUTATZE-DEIALDIA-MUTILAK-EUSKADI-NAFARRO-TXAPELKETA.pdf",
+      "note": "El domingo, desplazamiento en coches particulares. Llevar DNI original, ropa de juego y camiseta granate.",
+      "sort": "2026-12-26",
+      "start": "2026-12-26",
+      "end": "2026-12-27",
+      "time": "Sáb 26: autobús a las 11:30 desde el aparcamiento de caravanas de Portal de Foronda; partido a las 16:00 contra Gipuzkoa. Dom 27: horario por confirmar en la convocatoria.",
+      "range": "Sáb 26 y dom 27 dic",
+      "org": "Álava"
+    },
+    {
       "title": "Selecciones de Euskadi infantil y cadete: listas definitivas",
       "cat": "Infantil y cadete (F/M)",
       "place": "Campeonato de España de selecciones autonómicas, Región de Murcia",
@@ -44,37 +58,6 @@
       "range": "Dom 3 a jue 7 ene",
       "org": "FVB",
       "web": true
-    },
-    {
-      "cat": "Horarios de torneos",
-      "kind": "horarios",
-      "org": "FVB",
-      "web": true,
-      "start": "2026-12-21",
-      "end": "2026-12-22",
-      "sort": "2026-12-21",
-      "range": "Lun 21 a mar 22 dic",
-      "published": "15-12-2026",
-      "title": "Euskadi infantil y cadete masculino: Araia y Agurain",
-      "time": "Lun 21: infantil 09:45 y 16:15; cadete 11:30 y 18:00. Mar 22: ambos a las 11:45",
-      "place": "Infantil: polideportivo Arazpi Berri (Araia). Cadete: polideportivo Lezao (Agurain)",
-      "note": "El lunes contra Asturias y Galicia; el martes contra Castilla y León.",
-      "url": "https://x.com/Basketbasko/status/2132934570383183995"
-    },
-    {
-      "cat": "Infantil y cadete (F/M)",
-      "title": "Selecciones de Euskadi: listas de los torneos del 21 y 22 de diciembre",
-      "time": "21 y 22 de diciembre",
-      "place": "Torneos de Asturias, Araia y Agurain",
-      "note": "Cuatro listas oficiales de infantil y cadete. Para la hora y sede de cada partido, consulta Horarios de torneos.",
-      "org": "FVB",
-      "web": true,
-      "start": "2026-12-21",
-      "end": "2026-12-22",
-      "sort": "2026-12-21",
-      "range": "Lun 21 a mar 22 dic",
-      "published": "20-12-2026",
-      "url": "https://x.com/Basketbasko/status/2134760793187246578"
     }
   ]
 }
