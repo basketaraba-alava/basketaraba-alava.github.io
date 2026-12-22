@@ -1,7 +1,35 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "source": "https://www.basketaraba.com/es/tecnificacion",
   "items": [
+    {
+      "title": "Selección alavesa júnior masculina",
+      "cat": "Júnior masculina",
+      "place": "CC Judimendi y CC Ibaiondo, Vitoria-Gasteiz",
+      "published": "22-12-2026",
+      "url": "https://www.basketaraba.com/files/17/Tecnificacion/3452/CONVOCATORIA-SELECCION-JUNIOR-MASCULINA---GIZONEZKOEN-JUNIOR-MAILAKO-SELEKZIOAREN-DEIALDIA.pdf",
+      "note": "Llegar 5 minutos antes, ya cambiados, con camiseta reversible y camiseta de la federación.",
+      "sort": "2026-12-23",
+      "start": "2026-12-23",
+      "end": "2026-12-30",
+      "time": "Mié 23: 19:00–20:30 (Judimendi). Mar 29: 19:00–21:00 (Ibaiondo). Mié 30: 11:00–13:30 (Ibaiondo) y 17:30–19:30 (Judimendi).",
+      "range": "23, 29 y 30 dic",
+      "org": "Álava"
+    },
+    {
+      "title": "Selección alavesa júnior femenina",
+      "cat": "Júnior femenina",
+      "place": "Polideportivo Ibaiondo, Vitoria-Gasteiz (26 y 29); sede del partido del 30 por confirmar",
+      "published": "22-12-2026",
+      "url": "https://www.basketaraba.com/files/17/Tecnificacion/3453/CONVOCATORIA-SELECCION-JUNIOR-FEMENINA-262930-DICIEMBRE---JUNIOR-MAILAKO-EMAKUMEZKOEN-SELEKZIOAREN-DEIALDIA-ABENDUAK-262930.pdf",
+      "note": "El 30, llegar 10 minutos antes, ya cambiadas.",
+      "sort": "2026-12-26",
+      "start": "2026-12-26",
+      "end": "2026-12-30",
+      "time": "Sáb 26: 11:00–12:30. Mar 29: 18:30–20:00. Mié 30: 19:00, partido contra Araski Nacional.",
+      "range": "26, 29 y 30 dic",
+      "org": "Álava"
+    },
     {
       "title": "Selecciones de Euskadi infantil y cadete: listas definitivas",
       "cat": "Infantil y cadete (F/M)",
