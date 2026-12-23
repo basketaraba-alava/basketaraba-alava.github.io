@@ -37,6 +37,7 @@ jobs:
         run: |
           python - <<'PY'
           import json
+          import re
           import subprocess
           from datetime import datetime
           from pathlib import Path
@@ -70,12 +71,26 @@ jobs:
                   code = g['code']
                   require(len(code) == 4 and code.isascii() and code.isdecimal() and code not in codes, 'código de grupo inválido o duplicado')
                   codes.add(code)
-                  require(nonempty(g, 'standings') and nonempty(g, 'rounds'), f'faltan clasificación o jornadas en {code}')
+                  require(isinstance(g.get('standings'), list) and nonempty(g, 'rounds'), f'faltan clasificación o jornadas en {code}')
                   require(all(fields(r, 'pos team j g p np s tf tc pts') for r in g['standings']), f'clasificación inválida en {code}')
                   teams += len(g['standings'])
                   require(isinstance(g.get('clubs'), dict) and bool(g['clubs']) and all(isinstance(v, str) for v in g['clubs'].values()), f'faltan clubes o son inválidos en {code}')
                   for r in g['rounds']:
                       require(fields(r, 'name date') and nonempty(r, 'matches') and all(fields(m, 'home score away') for m in r['matches']), f'jornada incompleta en {code}')
+                  if not g['standings']:
+                      # FAB can publish the next phase fixtures before its standings table is populated.
+                      require(re.search(r'\b[2-9]\s*[ºª]?\s*FASE\b', g['name'], re.I), f'clasificación vacía en {code} fuera de una fase posterior')
+                      require(len(g['rounds']) >= 2, f'calendario insuficiente sin clasificación en {code}')
+                      fixture_teams = set()
+                      for r in g['rounds']:
+                          datetime.strptime(r['date'], '%d-%m-%Y')
+                          for m in r['matches']:
+                              require(m['score'].strip() in ('-', '–', '—'), f'partido con resultado pero sin clasificación en {code}')
+                              fixture_teams.update((m['home'], m['away']))
+                      fixture_teams.discard('DESCANSA')
+                      require(len(fixture_teams) >= 4 and fixture_teams == set(g['clubs']) and all(t.strip() for t in fixture_teams), f'equipos de calendario y ficha no coinciden en {code}')
+                      require(datetime.strptime(g['rounds'][0]['date'], '%d-%m-%Y') <= datetime.strptime(g['rounds'][-1]['date'], '%d-%m-%Y'), f'fechas desordenadas en {code}')
+
               require(teams >= 300, 'cobertura insuficiente de clasificación')
               return groups, teams
 
@@ -114,6 +129,9 @@ jobs:
               incoming = [json.loads(Path(f).read_bytes()) for f in files]
               groups, teams = validate(incoming)
               old_groups, old_teams = validate(current)
+              old_ranked = {g['code'] for g in old_groups if g['standings']}
+              require(all(g['standings'] or g['code'] not in old_ranked for g in groups), 'una clasificación ya publicada llegó vacía')
+
               # A broad drop often means a partial source response; small valid additions/removals remain detectable.
               require(len(groups) * 10 >= len(old_groups) * 9 and teams * 10 >= old_teams * 9, 'caída anómala de cobertura')
               merge_weekly(current[0], incoming[0])
